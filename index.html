@@ -7,17 +7,22 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
         
+        * {
+            box-sizing: border-box;
+        }
+        
         body {
             margin: 0;
-            padding: 0;
+            padding: 20px 0;
             font-family: 'Roboto', sans-serif;
             background: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 100%);
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
             position: relative;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
         }
         
         .card {
@@ -28,6 +33,7 @@
             box-shadow: 0 20px 50px rgba(0,0,0,0.15);
             overflow: hidden;
             position: relative;
+            margin: 0 auto;
         }
         
         .header {
@@ -61,6 +67,7 @@
             font-size: 2.85em;
             margin: 0 0 12px 0;
             letter-spacing: 0.5px;
+            line-height: 1.1;
         }
         
         .subtitle {
@@ -113,6 +120,7 @@
             border-radius: 12px;
             font-size: 1.05em;
             transition: border 0.3s;
+            resize: vertical;
         }
         
         input:focus, textarea:focus {
@@ -151,13 +159,62 @@
             padding: 12px 0;
             background: #e8f5e9;
         }
+
+        /* Responsywność */
+        @media (max-width: 480px) {
+            .card {
+                width: 96%;
+                border-radius: 24px;
+            }
+            
+            .header {
+                padding: 45px 25px 35px;
+            }
+            
+            .header::before {
+                font-size: 3.8rem;
+                left: 20px;
+            }
+            
+            .header::after {
+                font-size: 3.2rem;
+                right: 25px;
+            }
+            
+            h1 {
+                font-size: 2.4em;
+            }
+            
+            .subtitle {
+                font-size: 1.3em;
+            }
+            
+            .content {
+                padding: 35px 25px;
+            }
+            
+            .message, .highlight, .question {
+                font-size: 1.15em;
+            }
+            
+            button {
+                padding: 15px 40px;
+                font-size: 1.15em;
+            }
+        }
+
+        @media (max-width: 360px) {
+            h1 {
+                font-size: 2.2em;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="card">
         <!-- Music player -->
         <div class="music-player">
-            <audio id="rainbowAudio" controls loop style="width:88%;max-width:420px;">
+            <audio id="rainbowAudio" controls autoplay style="width:88%;max-width:420px;">
                 <source src="music.mp3" type="audio/mpeg">
                 Twoja przeglądarka nie obsługuje audio.
             </audio>
@@ -170,24 +227,24 @@
         
         <div class="content">
             <div class="message">
-                Słoneczko,<br><br>
-                Dobrze wiem, jak bardzo kochasz cieplutką wodę, słoneczko i odpoczynek. 
-                Z tej okazji zapraszam Cię na relaksujący wyjazd na Termy z masażem!
+                Kiniulka,<br>
+                Dobrze wiem jak bardzo kochasz cieplutką wodę, słoneczko i odpoczynek. 
+                Z tej okazji zapraszam Cię na wspólny relaksujący wyjazd na Termy z masażykiem!        
             </div>
             
             <div class="highlight">
-                🌿 Wybierz Termy i termin, a ja zajmę się resztą. Chcę, żebyś w pełni odpoczęła i naładowała baterie.
+                🌿 Wybierz Termy i termin, a ja zajmę się resztą. Chcę, żebyś w pełni odpoczęła i naładowała bateryjki!
             </div>
             
             <div class="questions">
                 <div class="question">
                     <label for="q1">1. Które Termy najbardziej Ci się podobają?</label>
-                    <textarea id="q1" rows="2" placeholder="Np. Uniejów, Białka Tatrzańska, Ciechocinek..."></textarea>
+                    <textarea id="q1" rows="2" placeholder="Np. Chochołowskie, Białka Tatrzańska, Gorący Potok..."></textarea>
                 </div>
                 
                 <div class="question">
                     <label for="q2">2. W jakim terminie chciałabyś pojechać?</label>
-                    <textarea id="q2" rows="2" placeholder="Np. sierpień / wrzesień..."></textarea>
+                    <textarea id="q2" rows="2" placeholder="Np. 31 lipca..."></textarea>
                 </div>
                 
                 <div class="question">
@@ -200,15 +257,15 @@
         </div>
         
         <div class="footer">
-            Kocham Cię całym sercem.<br>
-            Nie mogę się doczekać naszego wspólnego wyjazdu.<br>
+            Kocham Cię bardzo bardzo!<br>
+            Nie mogę się doczekać naszego wspólnego wyjazdu!<br>
             Twój Kubuś❤️
         </div>
     </div>
 
     <script>
         const audio = document.getElementById('rainbowAudio');
-        audio.volume = 0.4;
+        if (audio) audio.volume = 0.4;
         
         function submitAnswers() {
             const q1 = document.getElementById('q1').value.trim();
@@ -219,11 +276,13 @@
             text += `1. Termy: ${q1 || '—'}\n\n`;
             text += `2. Termin: ${q2 || '—'}\n\n`;
             text += `3. Wspomnienie: ${q3 || '—'}\n\n`;
-            text += `Chętnie pojadę z Tobą na Termy! 💚`;
+            text += `Chętnie jadę z Tobą na Termy! 💚`;
             
             navigator.clipboard.writeText(text).then(() => {
                 alert("Dziękuję Kiniuś! ❤️\nOdpowiedzi zostały skopiowane.");
-            }).catch(() => alert(text));
+            }).catch(() => {
+                alert(text);
+            });
         }
         
         // Pływające serca
@@ -233,14 +292,18 @@
             heart.style.position = 'fixed';
             heart.style.left = Math.random() * 100 + 'vw';
             heart.style.top = '100vh';
-            heart.style.fontSize = '1.8rem';
-            heart.style.opacity = '0.2';
+            heart.style.fontSize = (1.6 + Math.random() * 1.2) + 'rem';
+            heart.style.opacity = '0.18';
             heart.style.zIndex = '-1';
             heart.style.transition = 'all 18s linear';
             document.body.appendChild(heart);
-            setTimeout(() => heart.style.top = '-50px', 100);
+            
+            setTimeout(() => {
+                heart.style.top = '-100px';
+            }, 50);
+            
             setTimeout(() => heart.remove(), 20000);
-        }, 1600);
+        }, 1400);
     </script>
 </body>
 </html>
