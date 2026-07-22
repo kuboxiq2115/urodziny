@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wszystkiego Najlepszego Kiniuś ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f1f8e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card {
+            background: white;
+            width: 92%;
+            max-width: 640px;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #66bb6a 0%, #4db6ac 100%);
+            color: white;
+            text-align: center;
+            padding: 55px 30px 45px;
+            position: relative;
+        }
+        
+        .header::before {
+            content: "🎂";
+            font-size: 4.5rem;
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            opacity: 0.25;
+        }
+        
+        .header::after {
+            content: "💖";
+            font-size: 3.8rem;
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            opacity: 0.25;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.85em;
+            margin: 0 0 12px 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 1.45em;
+            margin: 0;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 45px 38px;
+            position: relative;
+        }
+        
+        .message {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+        
+        .highlight {
+            background: #e8f5e9;
+            padding: 22px;
+            border-radius: 18px;
+            border-left: 6px solid #4db6ac;
+            margin: 30px 0;
+            font-size: 1.22em;
+        }
+        
+        .question {
+            background: #f8fbf8;
+            padding: 24px;
+            border-radius: 18px;
+            margin-bottom: 26px;
+            border-left: 5px solid #66bb6a;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+        
+        label {
+            display: block;
+            font-weight: 500;
+            color: #2e7d32;
+            margin-bottom: 10px;
+            font-size: 1.12em;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #c5e1c5;
+            border-radius: 12px;
+            font-size: 1.05em;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #4db6ac;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #4db6ac, #66bb6a);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 1.22em;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 35px auto 10px;
+            box-shadow: 0 8px 22px rgba(77, 182, 172, 0.35);
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 32px;
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 1.18em;
+        }
+        
+        .music-player {
+            text-align: center;
+            padding: 12px 0;
+            background: #e8f5e9;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Music player -->
+        <div class="music-player">
+            <audio id="rainbowAudio" controls loop style="width:88%;max-width:420px;">
+                <source src="https://drive.google.com/open?id=1r22BS7iZ6iaxlXdytNNhXXydCRyAiqkf" type="audio/mpeg">
+                Twoja przeglądarka nie obsługuje audio.
+            </audio>
+        </div>
+        
+        <div class="header">
+            <h1>Wszystkiego Najlepszego Kiniuś ❤️</h1>
+            <p class="subtitle">Urodzinowe zaproszenie na relaks!</p>
+        </div>
+        
+        <div class="content">
+            <div class="message">
+                Słoneczko,<br><br>
+                Dobrze wiem jak bardzo kochasz cieplutką wodę, słoneczko i odpoczynek. 
+                Z tej okazji zapraszam Cię na relaksujący wyjazd do Term z masażem. 
+                Podaj proszę odpowiedzi na pytania poniżej, resztą zajmę się ja!
+            </div>
+            
+            <div class="highlight">
+                🌿 Wybierz Termy i termin, a ja zajmę się resztą. Chcę, żebyś w swoje urodziny w pełni odpoczęła i naładowała baterie.
+            </div>
+            
+            <div class="questions">
+                <div class="question">
+                    <label for="q1">1. Które Termy najbardziej Ci się podobają?</label>
+                    <textarea id="q1" rows="2" placeholder="Np. Uniejów, Białka Tatrzańska, Ciechocinek..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label for="q2">2. W jakim terminie chciałabyś pojechać?</label>
+                    <textarea id="q2" rows="2" placeholder="Np. sierpień / wrzesień..."></textarea>
+                </div>
+                
+                <div class="question">
+                    <label for="q3">3. Jakie wspólne wspomnienie jest dla Ciebie najpiękniejsze?</label>
+                    <textarea id="q3" rows="3" placeholder="Napisz tutaj..."></textarea>
+                </div>
+            </div>
+            
+            <button onclick="submitAnswers()">Wyślij mi swoje odpowiedzi ❤️</button>
+        </div>
+        
+        <div class="footer">
+            Kocham Cię całym sercem.<br>
+            Nie mogę się doczekać naszego wspólnego wyjazdu.<br>
+            Twój [Twoje Imię]
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('rainbowAudio');
+        audio.volume = 0.4;
+        
+        function submitAnswers() {
+            const q1 = document.getElementById('q1').value.trim();
+            const q2 = document.getElementById('q2').value.trim();
+            const q3 = document.getElementById('q3').value.trim();
+            
+            let text = `❤️ Odpowiedzi Kiniuś na urodziny + Termy:\n\n`;
+            text += `1. Termy: ${q1 || '—'}\n\n`;
+            text += `2. Termin: ${q2 || '—'}\n\n`;
+            text += `3. Wspomnienie: ${q3 || '—'}\n\n`;
+            text += `Chętnie jadę z Tobą na Termy! 💚`;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Dziękuję Kiniuś! ❤️\nOdpowiedzi zostały skopiowane.");
+            }).catch(() => alert(text));
+        }
+        
+        // Pływające serca
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.textContent = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = '1.8rem';
+            heart.style.opacity = '0.2';
+            heart.style.zIndex = '-1';
+            heart.style.transition = 'all 18s linear';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.style.top = '-50px', 100);
+            setTimeout(() => heart.remove(), 20000);
+        }, 1600);
+    </script>
+</body>
+</html>
